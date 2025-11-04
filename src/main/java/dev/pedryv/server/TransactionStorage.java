@@ -1,0 +1,8 @@
+package dev.pedryv.server;
+
+import java.util.Iterator;
+
+public interface TransactionStorage {
+    Iterator<Transaction> load(int account);
+    void save(Transaction transaction);
+}
