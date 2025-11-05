@@ -1,4 +1,4 @@
-package dev.pedryv.server;
+package dev.pedryv.atm.server;
 
 public interface AtmService {
     long getBalance(int account);

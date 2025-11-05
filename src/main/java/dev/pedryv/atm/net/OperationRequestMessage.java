@@ -1,20 +1,22 @@
-package dev.pedryv.net;
+package dev.pedryv.atm.net;
 
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
-public final class BalanceResponseMessage extends ResponseMessage {
+public abstract class OperationRequestMessage extends Message {
+    int account;
     long amount;
 
-    public BalanceResponseMessage(ObjectInputStream stream) throws IOException {
+    public OperationRequestMessage(ObjectInputStream stream) throws IOException {
         super(stream);
+        account = stream.readInt();
         amount = stream.readLong();
     }
 
     @Override
     public void serialize(ObjectOutputStream stream) throws IOException {
-        super.serialize(stream);
+        stream.writeInt(account);
         stream.writeLong(amount);
     }
 }

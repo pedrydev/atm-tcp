@@ -1,4 +1,4 @@
-package dev.pedryv.server;
+package dev.pedryv.atm.server;
 
 public final class Transaction {
     final int account;

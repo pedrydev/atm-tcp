@@ -1,4 +1,4 @@
-package dev.pedryv.net;
+package dev.pedryv.atm.net;
 
 import java.io.*;
 import java.util.Optional;

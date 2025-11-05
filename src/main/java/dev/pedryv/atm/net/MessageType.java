@@ -1,4 +1,4 @@
-package dev.pedryv.net;
+package dev.pedryv.atm.net;
 
 public enum MessageType {
     LoginRequest,
