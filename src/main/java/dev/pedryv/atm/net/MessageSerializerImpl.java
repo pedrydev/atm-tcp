@@ -7,8 +7,9 @@ import java.util.logging.Logger;
 public final class MessageSerializerImpl implements MessageSerializer {
     private final Logger logger = Logger.getLogger(MessageSerializerImpl.class.getSimpleName());
 
-    public Optional<Message> deserialize(InputStream stream) throws IOException {
-        final ObjectInputStream objectInputStream = new ObjectInputStream(stream);
+    public Optional<Message> deserialize(byte[] bytes) throws IOException {
+        final ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bytes);
+        final ObjectInputStream objectInputStream = new ObjectInputStream(byteArrayInputStream);
         final int version = objectInputStream.readInt();
         if (version != 1) {
             logger.warning("Unsupported message version: " + version);
@@ -27,12 +28,14 @@ public final class MessageSerializerImpl implements MessageSerializer {
         };
     }
 
-    public void serialize(OutputStream stream, Message message) throws IOException {
+    public byte[] serialize(Message message) throws IOException {
         final MessageType type = getMessageType(message);
-        final ObjectOutputStream objectOutputStream = new ObjectOutputStream(stream);
+        final ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        final ObjectOutputStream objectOutputStream = new ObjectOutputStream(byteArrayOutputStream);
         objectOutputStream.writeInt(1);
         objectOutputStream.writeInt(type.ordinal());
         message.serialize(objectOutputStream);
+        return byteArrayOutputStream.toByteArray();
     }
 
     private static MessageType getMessageType(Message message) {

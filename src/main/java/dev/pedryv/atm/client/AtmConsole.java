@@ -28,8 +28,11 @@ public final class AtmConsole {
             LoginRequestMessage loginRequest = new LoginRequestMessage(cardNumber, pin);
             try {
                 client.connect();
-                serializer.serialize(client.getOutStream(), loginRequest);
-                Optional<Message> loginResponse = serializer.deserialize(client.getInputStream());
+                final byte[] outBytes = serializer.serialize(loginRequest);
+                client.getOutStream().write(outBytes);
+                client.getOutStream().flush();
+                final byte[] inBytes = client.getInputStream().readAllBytes();
+                Optional<Message> loginResponse = serializer.deserialize(inBytes);
                 if (loginResponse.isEmpty()) {
                     System.out.println("Unknown error. Please try again");
                     continue;

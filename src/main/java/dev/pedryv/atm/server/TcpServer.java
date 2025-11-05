@@ -33,16 +33,24 @@ public final class TcpServer implements Runnable {
     public void run() {
         try (ServerSocket serverSocket = new ServerSocket(port)) {
             logger.info("Ready to accept connection on port: " + port);
-            try (Socket socket = serverSocket.accept()) {
-                InputStream in = socket.getInputStream();
-                OutputStream out = socket.getOutputStream();
-                Optional<Message> inputMessage = messageSerializer.deserialize(in);
-                if (inputMessage.isEmpty()) {
-                    ResponseMessage responseMessage = new ResponseMessage(false);
-                    messageSerializer.serialize(out, responseMessage);
-                } else {
-                    Message outputMessage = process(inputMessage.get());
-                    messageSerializer.serialize(out, outputMessage);
+            while (!serverSocket.isClosed())
+            {
+                try (Socket socket = serverSocket.accept()) {
+                    logger.info("New connection on port: " + port);
+                    final InputStream in = socket.getInputStream();
+                    final OutputStream out = socket.getOutputStream();
+                    final byte[] inBytes = in.readAllBytes();
+                    Optional<Message> inputMessage = messageSerializer.deserialize(inBytes);
+                    if (inputMessage.isEmpty()) {
+                        ResponseMessage responseMessage = new ResponseMessage(false);
+                        final byte[] outBytes = messageSerializer.serialize(responseMessage);
+                        out.write(outBytes);
+                    } else {
+                        Message outputMessage = process(inputMessage.get());
+                        final byte[] outBytes2 = messageSerializer.serialize(outputMessage);
+                        out.write(outBytes2);
+                    }
+                    out.flush();
                 }
             }
         } catch (IOException e) {

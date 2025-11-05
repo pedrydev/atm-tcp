@@ -7,6 +7,6 @@ import java.util.Optional;
 
 public interface MessageSerializer
 {
-    Optional<Message> deserialize(InputStream stream) throws IOException;
-    void serialize(OutputStream stream, Message message) throws IOException;
+    Optional<Message> deserialize(byte[] bytes) throws IOException;
+    byte[] serialize(Message message) throws IOException;
 }
