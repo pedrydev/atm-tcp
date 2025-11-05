@@ -1,0 +1,10 @@
+package dev.pedryv.net;
+
+import java.io.IOException;
+import java.io.ObjectInputStream;
+
+public final class DepositMessage extends OperationRequestMessage {
+    public DepositMessage(ObjectInputStream stream) throws IOException {
+        super(stream);
+    }
+}
