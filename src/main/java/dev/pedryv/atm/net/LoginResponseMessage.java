@@ -5,7 +5,17 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
 public final class LoginResponseMessage extends ResponseMessage {
-    int account;
+    private final int account;
+
+    public LoginResponseMessage() {
+        super(false);
+        account = -1;
+    }
+
+    public LoginResponseMessage(int account) {
+        super(true);
+        this.account = account;
+    }
 
     public LoginResponseMessage(ObjectInputStream stream) throws IOException {
         super(stream);
@@ -16,5 +26,9 @@ public final class LoginResponseMessage extends ResponseMessage {
     public void serialize(ObjectOutputStream stream) throws IOException {
         super.serialize(stream);
         stream.writeInt(account);
+    }
+
+    public int getAccount() {
+        return account;
     }
 }

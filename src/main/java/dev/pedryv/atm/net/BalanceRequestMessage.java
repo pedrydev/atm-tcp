@@ -5,7 +5,11 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
 public class BalanceRequestMessage extends Message {
-    int account;
+    private final int account;
+
+    public BalanceRequestMessage(int account) {
+        this.account = account;
+    }
 
     public BalanceRequestMessage(ObjectInputStream stream) throws IOException {
         super(stream);
@@ -15,5 +19,9 @@ public class BalanceRequestMessage extends Message {
     @Override
     public void serialize(ObjectOutputStream stream) throws IOException {
         stream.writeInt(account);
+    }
+
+    public int getAccount() {
+        return account;
     }
 }

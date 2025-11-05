@@ -27,14 +27,12 @@ public final class MessageSerializerImpl implements MessageSerializer {
         };
     }
 
-    public byte[] serialize(Message message) throws IOException {
+    public void serialize(OutputStream stream, Message message) throws IOException {
         final MessageType type = getMessageType(message);
-        final ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        final ObjectOutputStream objectOutputStream = new ObjectOutputStream(byteArrayOutputStream);
+        final ObjectOutputStream objectOutputStream = new ObjectOutputStream(stream);
         objectOutputStream.writeInt(1);
         objectOutputStream.writeInt(type.ordinal());
         message.serialize(objectOutputStream);
-        return byteArrayOutputStream.toByteArray();
     }
 
     private static MessageType getMessageType(Message message) {

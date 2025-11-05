@@ -5,10 +5,15 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
 public abstract class OperationRequestMessage extends Message {
-    int account;
-    long amount;
+    private final int account;
+    private final long amount;
 
-    public OperationRequestMessage(ObjectInputStream stream) throws IOException {
+    protected OperationRequestMessage(int account, long amount) {
+        this.account = account;
+        this.amount = amount;
+    }
+
+    protected OperationRequestMessage(ObjectInputStream stream) throws IOException {
         super(stream);
         account = stream.readInt();
         amount = stream.readLong();
@@ -18,5 +23,13 @@ public abstract class OperationRequestMessage extends Message {
     public void serialize(ObjectOutputStream stream) throws IOException {
         stream.writeInt(account);
         stream.writeLong(amount);
+    }
+
+    public int getAccount() {
+        return account;
+    }
+
+    public long getAmount() {
+        return amount;
     }
 }

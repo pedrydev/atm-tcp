@@ -5,7 +5,12 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
 public final class BalanceResponseMessage extends ResponseMessage {
-    long amount;
+    private final long amount;
+
+    public BalanceResponseMessage(long amount) {
+        super(true);
+        this.amount = amount;
+    }
 
     public BalanceResponseMessage(ObjectInputStream stream) throws IOException {
         super(stream);
@@ -16,5 +21,9 @@ public final class BalanceResponseMessage extends ResponseMessage {
     public void serialize(ObjectOutputStream stream) throws IOException {
         super.serialize(stream);
         stream.writeLong(amount);
+    }
+
+    public long getAmount() {
+        return amount;
     }
 }

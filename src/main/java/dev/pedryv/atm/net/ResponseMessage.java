@@ -5,7 +5,11 @@ import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 
 public class ResponseMessage extends Message {
-    boolean success;
+    protected final boolean success;
+
+    public ResponseMessage(boolean success) {
+        this.success = success;
+    }
 
     public ResponseMessage(ObjectInputStream stream) throws IOException {
         super(stream);
@@ -15,5 +19,9 @@ public class ResponseMessage extends Message {
     @Override
     public void serialize(ObjectOutputStream stream) throws IOException {
         stream.writeBoolean(success);
+    }
+
+    public boolean isSuccess() {
+        return success;
     }
 }
