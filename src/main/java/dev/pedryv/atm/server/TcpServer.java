@@ -8,8 +8,10 @@ import java.io.OutputStream;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.Optional;
+import java.util.logging.Logger;
 
 public final class TcpServer implements Runnable {
+    private final Logger logger = Logger.getLogger(TcpServer.class.getSimpleName());
     private final int port;
     private final AtmService atmService;
     private final AuthService authService;
@@ -30,6 +32,7 @@ public final class TcpServer implements Runnable {
     @Override
     public void run() {
         try (ServerSocket serverSocket = new ServerSocket(port)) {
+            logger.info("Ready to accept connection on port: " + port);
             try (Socket socket = serverSocket.accept()) {
                 InputStream in = socket.getInputStream();
                 OutputStream out = socket.getOutputStream();
