@@ -2,8 +2,6 @@ package dev.pedryv.atm.server;
 
 import dev.pedryv.atm.net.*;
 
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.util.logging.Logger;
@@ -13,18 +11,18 @@ public final class TcpServer implements Runnable {
     private final int port;
     private final AtmService atmService;
     private final AuthService authService;
-    private final MessageSerializer messageSerializer;
+    private final StreamSerializer streamSerializer;
 
     public TcpServer(
         int port,
         AtmService atmService,
         AuthService authService,
-        MessageSerializer messageSerializer
+        StreamSerializer streamSerializer
     ) {
         this.port = port;
         this.atmService = atmService;
         this.authService = authService;
-        this.messageSerializer = messageSerializer;
+        this.streamSerializer = streamSerializer;
     }
 
     @Override
@@ -34,15 +32,15 @@ public final class TcpServer implements Runnable {
             while (!serverSocket.isClosed())
             {
                 try (final var socket = serverSocket.accept()) {
-                    final var in = new DataInputStream(socket.getInputStream());
-                    final var out = new DataOutputStream(socket.getOutputStream());
-                    final var inputMessage = messageSerializer.deserialize(in);
+                    final var in = socket.getInputStream();
+                    final var out = socket.getOutputStream();
+                    final var inputMessage = streamSerializer.deserialize(in);
                     if (inputMessage.isEmpty()) {
                         final var responseMessage = new ResponseMessage(false);
-                        messageSerializer.serialize(out, responseMessage);
+                        streamSerializer.serialize(out, responseMessage);
                     } else {
                         final var outputMessage = process(inputMessage.get());
-                        messageSerializer.serialize(out, outputMessage);
+                        streamSerializer.serialize(out, outputMessage);
                     }
                     out.flush();
                 }

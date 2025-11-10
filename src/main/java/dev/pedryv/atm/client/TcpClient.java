@@ -1,10 +1,8 @@
 package dev.pedryv.atm.client;
 
 import dev.pedryv.atm.net.Message;
-import dev.pedryv.atm.net.MessageSerializer;
+import dev.pedryv.atm.net.StreamSerializer;
 
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
 import java.net.Socket;
 import java.util.Optional;
 import java.util.logging.Level;
@@ -12,11 +10,11 @@ import java.util.logging.Logger;
 
 public final class TcpClient {
     private final Logger logger = Logger.getLogger(TcpClient.class.getSimpleName());
-    private final MessageSerializer serializer;
+    private final StreamSerializer serializer;
     private final String host;
     private final int[] ports;
 
-    public TcpClient(MessageSerializer serializer, String host, int[] ports) {
+    public TcpClient(StreamSerializer serializer, String host, int[] ports) {
         this.serializer = serializer;
         this.host = host;
         this.ports = ports;
@@ -29,11 +27,9 @@ public final class TcpClient {
 
         try {
             try (final var socket = connectionResult.get()) {
-                final var out = new DataOutputStream(socket.getOutputStream());
-                serializer.serialize(out, message);
-                out.flush();
-                final var in = new DataInputStream(socket.getInputStream());
-                return serializer.deserialize(in);
+                serializer.serialize(socket.getOutputStream(), message);
+                socket.getOutputStream().flush();
+                return serializer.deserialize(socket.getInputStream());
             }
         }
         catch (Exception e) {
