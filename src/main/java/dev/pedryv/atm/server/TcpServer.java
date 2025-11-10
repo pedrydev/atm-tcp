@@ -4,6 +4,7 @@ import dev.pedryv.atm.net.*;
 
 import java.io.IOException;
 import java.net.ServerSocket;
+import java.util.concurrent.Executors;
 import java.util.logging.Logger;
 
 public final class TcpServer implements Runnable {
@@ -31,18 +32,25 @@ public final class TcpServer implements Runnable {
             logger.info("Ready to accept connection on port: " + port);
             while (!serverSocket.isClosed())
             {
-                try (final var socket = serverSocket.accept()) {
-                    final var in = socket.getInputStream();
-                    final var out = socket.getOutputStream();
-                    final var inputMessage = streamSerializer.deserialize(in);
-                    if (inputMessage.isEmpty()) {
-                        final var responseMessage = new ResponseMessage(false);
-                        streamSerializer.serialize(out, responseMessage);
-                    } else {
-                        final var outputMessage = process(inputMessage.get());
-                        streamSerializer.serialize(out, outputMessage);
-                    }
-                    out.flush();
+                try (final var socket = serverSocket.accept();
+                     final var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+                    executor.submit(() -> {
+                        try {
+                            final var in = socket.getInputStream();
+                            final var out = socket.getOutputStream();
+                            final var inputMessage = streamSerializer.deserialize(in);
+                            if (inputMessage.isEmpty()) {
+                                final var responseMessage = new ResponseMessage(false);
+                                streamSerializer.serialize(out, responseMessage);
+                            } else {
+                                final var outputMessage = process(inputMessage.get());
+                                streamSerializer.serialize(out, outputMessage);
+                            }
+                            out.flush();
+                        } catch (IOException e) {
+                            throw new RuntimeException(e);
+                        }
+                    });
                 }
             }
         } catch (IOException e) {
