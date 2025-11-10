@@ -4,26 +4,23 @@ import dev.pedryv.atm.net.*;
 
 import java.io.IOException;
 import java.net.ServerSocket;
+import java.util.ArrayList;
 import java.util.concurrent.Executors;
 import java.util.logging.Logger;
 
 public final class TcpServer implements Runnable {
     private final Logger logger = Logger.getLogger(TcpServer.class.getSimpleName());
     private final int port;
-    private final AtmService atmService;
-    private final AuthService authService;
     private final StreamSerializer streamSerializer;
+    private final ArrayList<MessageHandler> messageHandlers = new ArrayList<>();
 
-    public TcpServer(
-        int port,
-        AtmService atmService,
-        AuthService authService,
-        StreamSerializer streamSerializer
-    ) {
+    public TcpServer(int port, StreamSerializer streamSerializer) {
         this.port = port;
-        this.atmService = atmService;
-        this.authService = authService;
         this.streamSerializer = streamSerializer;
+    }
+
+    public void registerHandler(final MessageHandler messageHandler) {
+        this.messageHandlers.add(messageHandler);
     }
 
     @Override
@@ -59,30 +56,12 @@ public final class TcpServer implements Runnable {
     }
 
     private Message process(Message message) {
-        if (message instanceof LoginRequestMessage loginRequestMessage) {
-            final var account = authService.login(
-                loginRequestMessage.getCardNumber(),
-                loginRequestMessage.getPin());
-            return account
-                .map(x -> new LoginResponseMessage(x, true))
-                .orElseGet(LoginResponseMessage::new);
+        for (MessageHandler handler : messageHandlers) {
+            final var result = handler.handle(message);
+            if (result.handled())
+                return result.message().orElse(new ResponseMessage(false));
         }
-        if (message instanceof DepositMessage depositMessage) {
-            atmService.deposit(
-                depositMessage.getAccount(),
-                depositMessage.getAmount());
-            return new ResponseMessage(true);
-        }
-        if (message instanceof WithdrawMessage withdrawMessage) {
-            final var success = atmService.withdraw(
-                withdrawMessage.getAccount(),
-                withdrawMessage.getAmount());
-            return new ResponseMessage(success);
-        }
-        if (message instanceof BalanceRequestMessage balanceRequestMessage) {
-            final var balance = atmService.getBalance(balanceRequestMessage.getAccount());
-            return new BalanceResponseMessage(balance);
-        }
+        logger.info("Message not processed: " + message.getClass().getSimpleName());
         return new ResponseMessage(false);
     }
 }
