@@ -10,6 +10,6 @@ public class MessageSerializerFactory {
         serializer.register(BalanceRequestMessage.class, MessageType.BalanceRequest);
         serializer.register(BalanceResponseMessage.class, MessageType.BalanceResponse);
         serializer.register(ResponseMessage.class, MessageType.ResponseMessage);
-        return serializer;
+        return new SignedStreamSerializer(serializer, "SHA-256");
     }
 }
