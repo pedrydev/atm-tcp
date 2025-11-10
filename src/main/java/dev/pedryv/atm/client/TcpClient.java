@@ -1,49 +1,57 @@
 package dev.pedryv.atm.client;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
+import dev.pedryv.atm.net.Message;
+import dev.pedryv.atm.net.MessageSerializer;
+
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
 import java.net.Socket;
-import java.util.Arrays;
-import java.util.Iterator;
+import java.util.Optional;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public final class TcpClient {
     private final Logger logger = Logger.getLogger(TcpClient.class.getSimpleName());
+    private final MessageSerializer serializer;
     private final String host;
     private final int[] ports;
-    private Socket socket;
 
-    public TcpClient(String host, int[] ports) {
+    public TcpClient(MessageSerializer serializer, String host, int[] ports) {
+        this.serializer = serializer;
         this.host = host;
         this.ports = ports;
     }
 
-    public void connect() throws IOException {
-        if (socket == null) {
-            Iterator<Integer> it = Arrays.stream(ports).iterator();
-            while (it.hasNext() && socket == null) {
-                try {
-                    socket = new Socket(this.host, it.next());
-                    logger.info("Connection established to " + socket.getInetAddress());
-                } catch (Exception e) {
-                    logger.log(Level.SEVERE, e.getMessage());
-                }
+    public Optional<Message> send(Message message) {
+        final var connectionResult = connect();
+        if (connectionResult.isEmpty())
+            return Optional.empty();
+
+        try {
+            try (final var socket = connectionResult.get()) {
+                final var out = new DataOutputStream(socket.getOutputStream());
+                serializer.serialize(out, message);
+                out.flush();
+                final var in = new DataInputStream(socket.getInputStream());
+                return serializer.deserialize(in);
             }
+        }
+        catch (Exception e) {
+            logger.log(Level.SEVERE, e.getMessage());
+            return Optional.empty();
         }
     }
 
-    public void disconnect() throws IOException {
-        socket.close();
-        socket = null;
-    }
-
-    public InputStream getInputStream() throws IOException {
-        return socket.getInputStream();
-    }
-
-    public OutputStream getOutStream() throws IOException {
-        return socket.getOutputStream();
+    private Optional<Socket> connect() {
+        for (final int port : ports) {
+            try {
+                final var socket = new Socket(this.host, port);
+                logger.info("Connection established to port " + port);
+                return Optional.of(socket);
+            } catch (Exception e) {
+                logger.log(Level.WARNING, e.getMessage());
+            }
+        }
+        return Optional.empty();
     }
 }

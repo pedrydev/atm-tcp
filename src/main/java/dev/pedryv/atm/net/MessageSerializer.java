@@ -1,12 +1,10 @@
 package dev.pedryv.atm.net;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
+import java.io.*;
 import java.util.Optional;
 
 public interface MessageSerializer
 {
-    Optional<Message> deserialize(byte[] bytes) throws IOException;
-    byte[] serialize(Message message) throws IOException;
+    Optional<Message> deserialize(final DataInputStream in) throws IOException;
+    void serialize(final DataOutputStream out, final Message message) throws IOException;
 }

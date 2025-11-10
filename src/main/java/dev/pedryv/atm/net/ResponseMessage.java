@@ -1,27 +1,26 @@
 package dev.pedryv.atm.net;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
 import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
 public class ResponseMessage extends Message {
-    protected final boolean success;
+    protected boolean success;
 
-    public ResponseMessage(boolean success) {
-        this.success = success;
-    }
-
-    public ResponseMessage(ObjectInputStream stream) throws IOException {
-        super(stream);
-        success = stream.readBoolean();
+    @Override
+    public void deserialize(final DataInputStream in) throws IOException {
+        this.success = in.readBoolean();
     }
 
     @Override
-    public void serialize(ObjectOutputStream stream) throws IOException {
-        stream.writeBoolean(success);
-    }
-
-    public boolean isSuccess() {
-        return success;
+    public void serialize(final DataOutputStream out) throws IOException {
+        out.writeBoolean(success);
     }
 }

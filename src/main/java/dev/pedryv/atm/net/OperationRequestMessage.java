@@ -1,35 +1,29 @@
 package dev.pedryv.atm.net;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
 import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
 public abstract class OperationRequestMessage extends Message {
-    private final int account;
-    private final long amount;
+    private int account;
+    private long amount;
 
-    protected OperationRequestMessage(int account, long amount) {
-        this.account = account;
-        this.amount = amount;
-    }
-
-    protected OperationRequestMessage(ObjectInputStream stream) throws IOException {
-        super(stream);
-        account = stream.readInt();
-        amount = stream.readLong();
+    @Override
+    public void deserialize(final DataInputStream in) throws IOException {
+        this.account = in.readInt();
+        this.amount = in.readLong();
     }
 
     @Override
-    public void serialize(ObjectOutputStream stream) throws IOException {
-        stream.writeInt(account);
-        stream.writeLong(amount);
-    }
-
-    public int getAccount() {
-        return account;
-    }
-
-    public long getAmount() {
-        return amount;
+    public void serialize(final DataOutputStream out) throws IOException {
+        out.writeInt(account);
+        out.writeLong(amount);
     }
 }

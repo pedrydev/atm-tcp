@@ -1,35 +1,29 @@
 package dev.pedryv.atm.net;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
 import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
 public final class LoginRequestMessage extends Message {
-    private final String cardNumber;
-    private final String pin;
+    private String cardNumber;
+    private String pin;
 
-    public LoginRequestMessage(String cardNumber, String pin) {
-        this.cardNumber = cardNumber;
-        this.pin = pin;
-    }
-
-    public LoginRequestMessage(ObjectInputStream stream) throws IOException {
-        super(stream);
-        cardNumber = stream.readUTF();
-        pin = stream.readUTF();
+    @Override
+    public void deserialize(final DataInputStream in) throws IOException {
+        this.cardNumber = in.readUTF();
+        this.pin = in.readUTF();
     }
 
     @Override
-    public void serialize(ObjectOutputStream stream) throws IOException {
-        stream.writeUTF(cardNumber);
-        stream.writeUTF(pin);
-    }
-
-    public String getCardNumber() {
-        return cardNumber;
-    }
-
-    public String getPin() {
-        return pin;
+    public void serialize(final DataOutputStream out) throws IOException {
+        out.writeUTF(this.cardNumber);
+        out.writeUTF(this.pin);
     }
 }

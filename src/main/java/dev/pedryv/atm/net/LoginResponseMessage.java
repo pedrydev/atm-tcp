@@ -1,34 +1,32 @@
 package dev.pedryv.atm.net;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
 import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 
+@Getter
+@NoArgsConstructor
 public final class LoginResponseMessage extends ResponseMessage {
-    private final int account;
+    private int account;
 
-    public LoginResponseMessage() {
-        super(false);
-        account = -1;
-    }
-
-    public LoginResponseMessage(int account) {
-        super(true);
+    public LoginResponseMessage(int account, boolean success) {
+        super(success);
         this.account = account;
     }
 
-    public LoginResponseMessage(ObjectInputStream stream) throws IOException {
-        super(stream);
-        account = stream.readInt();
+    @Override
+    public void deserialize(DataInputStream in) throws IOException {
+        super.deserialize(in);
+        this.account = in.readInt();
     }
 
     @Override
-    public void serialize(ObjectOutputStream stream) throws IOException {
-        super.serialize(stream);
-        stream.writeInt(account);
-    }
-
-    public int getAccount() {
-        return account;
+    public void serialize(DataOutputStream out) throws IOException {
+        super.serialize(out);
+        out.writeInt(account);
     }
 }

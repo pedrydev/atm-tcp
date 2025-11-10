@@ -1,27 +1,26 @@
 package dev.pedryv.atm.net;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
 import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
 public class BalanceRequestMessage extends Message {
-    private final int account;
+    private int account;
 
-    public BalanceRequestMessage(int account) {
-        this.account = account;
-    }
-
-    public BalanceRequestMessage(ObjectInputStream stream) throws IOException {
-        super(stream);
-        account = stream.readInt();
+    @Override
+    public void deserialize(final DataInputStream in) throws IOException {
+        this.account = in.readInt();
     }
 
     @Override
-    public void serialize(ObjectOutputStream stream) throws IOException {
-        stream.writeInt(account);
-    }
-
-    public int getAccount() {
-        return account;
+    public void serialize(final DataOutputStream out) throws IOException {
+        out.writeInt(account);
     }
 }

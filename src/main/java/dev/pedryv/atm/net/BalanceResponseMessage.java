@@ -1,29 +1,27 @@
 package dev.pedryv.atm.net;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
 import java.io.IOException;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
 
+@Getter
+@NoArgsConstructor
+@AllArgsConstructor
 public final class BalanceResponseMessage extends ResponseMessage {
-    private final long amount;
+    private long amount;
 
-    public BalanceResponseMessage(long amount) {
-        super(true);
-        this.amount = amount;
-    }
-
-    public BalanceResponseMessage(ObjectInputStream stream) throws IOException {
-        super(stream);
-        amount = stream.readLong();
+    public BalanceResponseMessage(final DataInputStream in) throws IOException {
+        super.deserialize(in);
+        amount = in.readLong();
     }
 
     @Override
-    public void serialize(ObjectOutputStream stream) throws IOException {
-        super.serialize(stream);
-        stream.writeLong(amount);
-    }
-
-    public long getAmount() {
-        return amount;
+    public void serialize(final DataOutputStream out) throws IOException {
+        super.serialize(out);
+        out.writeLong(amount);
     }
 }

@@ -7,35 +7,35 @@ import java.util.logging.Logger;
 public final class MessageSerializerImpl implements MessageSerializer {
     private final Logger logger = Logger.getLogger(MessageSerializerImpl.class.getSimpleName());
 
-    public Optional<Message> deserialize(byte[] bytes) throws IOException {
-        final ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bytes);
-        final ObjectInputStream objectInputStream = new ObjectInputStream(byteArrayInputStream);
-        final int version = objectInputStream.readInt();
+    @Override
+    public Optional<Message> deserialize(final DataInputStream in) throws IOException {
+        final var version = in.readInt();
         if (version != 1) {
             logger.warning("Unsupported message version: " + version);
             return Optional.empty();
         }
-        final int type = objectInputStream.readInt();
-        final MessageType messageType = MessageType.values()[type];
-        return switch (messageType) {
-            case LoginRequest -> Optional.of(new LoginRequestMessage(objectInputStream));
-            case LoginResponse -> Optional.of(new LoginResponseMessage(objectInputStream));
-            case Deposit -> Optional.of(new DepositMessage(objectInputStream));
-            case Withdraw -> Optional.of(new WithdrawMessage(objectInputStream));
-            case BalanceRequest -> Optional.of(new BalanceRequestMessage(objectInputStream));
-            case BalanceResponse -> Optional.of(new BalanceResponseMessage(objectInputStream));
-            case ResponseMessage -> Optional.of(new ResponseMessage(objectInputStream));
+
+        final int type = in.readInt();
+        final var messageType = MessageType.values()[type];
+        final Message message = switch (messageType) {
+            case LoginRequest -> new LoginRequestMessage();
+            case LoginResponse -> new LoginResponseMessage();
+            case Deposit -> new DepositMessage();
+            case Withdraw -> new WithdrawMessage();
+            case BalanceRequest -> new BalanceRequestMessage();
+            case BalanceResponse -> new BalanceResponseMessage();
+            case ResponseMessage -> new ResponseMessage();
         };
+        message.deserialize(in);
+        return Optional.of(message);
     }
 
-    public byte[] serialize(Message message) throws IOException {
-        final MessageType type = getMessageType(message);
-        final ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        final ObjectOutputStream objectOutputStream = new ObjectOutputStream(byteArrayOutputStream);
-        objectOutputStream.writeInt(1);
-        objectOutputStream.writeInt(type.ordinal());
-        message.serialize(objectOutputStream);
-        return byteArrayOutputStream.toByteArray();
+    @Override
+    public void serialize(DataOutputStream out, Message message) throws IOException {
+        final var type = getMessageType(message);
+        out.writeInt(1);
+        out.writeInt(type.ordinal());
+        message.serialize(out);
     }
 
     private static MessageType getMessageType(Message message) {
