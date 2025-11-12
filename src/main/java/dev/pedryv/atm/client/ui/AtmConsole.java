@@ -6,40 +6,16 @@ import dev.pedryv.atm.messages.*;
 import java.util.Scanner;
 
 public final class AtmConsole {
-    private final TcpClient client;
-    private int account = -1;
+    private final AuthenticationView authenticationView;
 
-    public AtmConsole(TcpClient client) {
-        this.client = client;
+    public AtmConsole(AuthenticationView authenticationView) {
+        this.authenticationView = authenticationView;
     }
 
     public void run() {
-        String cardNumber;
-        String pin;
-        final var scanner = new Scanner(System.in);
-        while (account == -1) {
-            System.out.println("Enter card number");
-            cardNumber = scanner.nextLine();
-            System.out.println("Enter pin");
-            pin = scanner.nextLine();
-            final var loginRequest = new LoginRequestMessage(cardNumber, pin);
-            final var loginResponse = client.send(loginRequest);
-            if (loginResponse.isEmpty()) {
-                System.out.println("Unknown error. Please try again");
-                continue;
-            }
-            if (loginResponse.get() instanceof LoginResponseMessage loginResponseMessage) {
-                if (!loginResponseMessage.isSuccess()) {
-                    System.out.println("Invalid card number or pin. Please try again");
-                    continue;
-                }
-                account = loginResponseMessage.getAccount();
-            }
-            else
-            {
-                System.out.println("There was an error processing the request. Please try again");
-            }
+        while (true) {
+            final var account = authenticationView.readAccount();
+            System.out.println(account);
         }
-        System.out.println(account);
     }
 }
