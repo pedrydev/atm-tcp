@@ -1,10 +1,7 @@
 package dev.pedryv.atm.client;
 
 import dev.pedryv.atm.client.net.TcpClient;
-import dev.pedryv.atm.client.ui.CheckBalanceAction;
-import dev.pedryv.atm.client.ui.Console;
-import dev.pedryv.atm.client.ui.AuthenticationViewImpl;
-import dev.pedryv.atm.client.ui.ConsoleAction;
+import dev.pedryv.atm.client.ui.*;
 import dev.pedryv.atm.messages.io.StreamSerializerFactory;
 
 import java.util.Arrays;
@@ -20,6 +17,7 @@ public class Main {
 
         final var authenticationView = new AuthenticationViewImpl(tcpClient);
         final Collection<? extends ConsoleAction> consoleActions = Arrays.asList(
+            new DepositAction(tcpClient),
             new CheckBalanceAction(tcpClient)
         );
         final var console = new Console(authenticationView, consoleActions);
