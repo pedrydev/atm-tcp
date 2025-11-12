@@ -17,9 +17,10 @@ public final class BalanceResponseMessage extends ResponseMessage {
         this.amount = amount;
     }
 
-    public BalanceResponseMessage(final DataInputStream in) throws IOException {
+    @Override
+    public void deserialize(final DataInputStream in) throws IOException {
         super.deserialize(in);
-        amount = in.readLong();
+        this.amount = in.readLong();
     }
 
     @Override
