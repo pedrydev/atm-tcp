@@ -17,15 +17,15 @@ public final class AuthServiceImpl implements AuthService {
     public Optional<Integer> login(String cardNumber, String pin) {
         if (cardNumber.length() != 15 && cardNumber.length() != 16)
         {
-            logger.info("Attempt to login with malformed card number: " + cardNumber);
+            logger.info(STR."Attempt to login with malformed card number: \{cardNumber}");
             return Optional.empty();
         }
         if (pin.length() < 3 || pin.length() > 4)
         {
-            logger.info("Attempt to login with malformed pin: " + pin);
+            logger.info(STR."Attempt to login with malformed pin: \{pin}");
             return Optional.empty();
         }
-        logger.info("Login attempt. Account: " + cardNumber.substring(12));
+        logger.info(STR."Login attempt. Account: \{cardNumber.substring(12)}");
         Optional<Integer> account = storage.find(cardNumber, pin);
         if (account.isEmpty()) {
             logger.info("Login attempt failed");

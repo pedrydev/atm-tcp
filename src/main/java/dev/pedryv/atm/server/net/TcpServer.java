@@ -28,7 +28,7 @@ public final class TcpServer implements Runnable {
     @Override
     public void run() {
         try (final var serverSocket = new ServerSocket(port)) {
-            logger.info("Ready to accept connection on port: " + port);
+            logger.info(STR."Ready to accept connection on port: \{port}");
             while (!serverSocket.isClosed())
             {
                 try (final var socket = serverSocket.accept();
@@ -63,7 +63,7 @@ public final class TcpServer implements Runnable {
             if (result.handled())
                 return result.message().orElse(new ResponseMessage(false));
         }
-        logger.info("Message not processed: " + message.getClass().getSimpleName());
+        logger.info(STR."Message not processed: \{message.getClass().getSimpleName()}");
         return new ResponseMessage(false);
     }
 }

@@ -19,7 +19,7 @@ public final class Console {
         while (true) {
             final var account = authenticationView.readAccount();
             final var scanner = new Scanner(System.in);
-            int input = ' ';
+            int input;
             do {
                 System.out.println("Please select an option");
                 for (int i=this.actions.size(); i>0; i--) {
@@ -39,7 +39,6 @@ public final class Console {
                     System.out.println("There was an unexpected problem");
                 System.out.println();
             } while (input != 0);
-
         }
     }
 }

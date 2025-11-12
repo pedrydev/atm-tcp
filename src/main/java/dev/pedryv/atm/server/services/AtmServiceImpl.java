@@ -34,19 +34,19 @@ public final class AtmServiceImpl implements AtmService {
     public void deposit(int account, long amount) {
         Transaction transaction = new Transaction(account, amount, TransactionType.Deposit);
         storage.save(transaction);
-        logger.info("Account " + account + " made a deposit of " + amount);
+        logger.info(STR."Account \{account} made a deposit of \{amount}");
     }
 
     @Override
     public boolean withdraw(int account, long amount) {
         if (getBalance(account) < amount)
         {
-            logger.warning("Not enough funds in account " + account + " to withdraw " + amount);
+            logger.warning(STR."Not enough funds in account \{account} to withdraw \{amount}");
             return false;
         }
         Transaction transaction = new Transaction(account, amount, TransactionType.Withdraw);
         storage.save(transaction);
-        logger.info("Account " + account + " made a withdraw of " + amount);
+        logger.info(STR."Account \{account} made a withdraw of \{amount}");
         return true;
     }
 }
