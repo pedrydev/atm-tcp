@@ -17,6 +17,7 @@ public class Main {
 
         final var authenticationView = new AuthenticationViewImpl(tcpClient);
         final Collection<? extends ConsoleAction> consoleActions = Arrays.asList(
+            new WithdrawAction(tcpClient),
             new DepositAction(tcpClient),
             new CheckBalanceAction(tcpClient)
         );
