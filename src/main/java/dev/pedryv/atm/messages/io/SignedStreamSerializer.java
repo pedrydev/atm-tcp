@@ -9,7 +9,7 @@ import java.util.Arrays;
 import java.util.Optional;
 import java.util.logging.Logger;
 
-public final class SignedStreamSerializer implements StreamSerializer {
+final class SignedStreamSerializer implements StreamSerializer {
     private final Logger logger = Logger.getLogger(SignedStreamSerializer.class.getSimpleName());
     private final String digestAlgorithm;
     private final StreamSerializer impl;
@@ -65,7 +65,7 @@ public final class SignedStreamSerializer implements StreamSerializer {
             : new DataOutputStream(out);
         try (final var byteArrayOutputStream = new ByteArrayOutputStream();
              final var objectOutputStream = new ObjectOutputStream(byteArrayOutputStream)) {
-            objectOutputStream.writeObject(message);;
+            objectOutputStream.writeObject(message);
             try {
                 final var messageHash = hash(byteArrayOutputStream.toByteArray());
                 outData.writeInt(messageHash.digestLength());

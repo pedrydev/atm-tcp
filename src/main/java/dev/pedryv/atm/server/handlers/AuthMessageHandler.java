@@ -21,8 +21,8 @@ public final class AuthMessageHandler implements MessageHandler {
                     loginRequestMessage.getCardNumber(),
                     loginRequestMessage.getPin());
             final var messageResult = account
-                    .map(x -> new LoginResponseMessage(x, true))
-                    .orElseGet(LoginResponseMessage::new);
+                    .map(x -> new LoginResponseMessage(true, x))
+                    .orElseGet(() -> new LoginResponseMessage(false, 0));
             return new MessageHandlingResult(true, Optional.of(messageResult));
         }
         return new MessageHandlingResult(false, Optional.empty());

@@ -1,7 +1,16 @@
 package dev.pedryv.atm.messages;
 
-public final class WithdrawMessage extends OperationRequestMessage {
-    public WithdrawMessage() {}
+import lombok.AllArgsConstructor;
+import lombok.Getter;
 
-    public WithdrawMessage(int account, long amount) { super(account, amount); }
+@Getter
+@AllArgsConstructor
+public final class WithdrawMessage extends Message {
+    private int account;
+    private long amount;
+
+    @Override
+    public MessageType messageType() {
+        return MessageType.Withdraw;
+    }
 }

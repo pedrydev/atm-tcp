@@ -23,8 +23,7 @@ public final class CheckBalanceAction implements ConsoleAction {
         if (response.isEmpty())
             return false;
 
-        if (response.get() instanceof BalanceResponseMessage balanceResponseMessage &&
-            balanceResponseMessage.isSuccess())
+        if (response.get() instanceof BalanceResponseMessage balanceResponseMessage)
         {
             System.out.println(STR."Current balance: \{balanceResponseMessage.getAmount()}");
             return true;

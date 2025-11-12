@@ -6,7 +6,6 @@ import dev.pedryv.atm.messages.io.StreamSerializerFactory;
 
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.stream.IntStream;
 
 public class Main {
@@ -14,7 +13,6 @@ public class Main {
         final var serializer = StreamSerializerFactory.create();
         final var ports = IntStream.rangeClosed(10001, 10005).toArray();
         final var tcpClient = new TcpClient(serializer, "localhost", ports);
-
         final var authenticationView = new AuthenticationViewImpl(tcpClient);
         final Collection<? extends ConsoleAction> consoleActions = Arrays.asList(
             new WithdrawAction(tcpClient),

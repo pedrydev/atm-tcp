@@ -1,7 +1,16 @@
 package dev.pedryv.atm.messages;
 
-public final class DepositMessage extends OperationRequestMessage {
-    public DepositMessage() {}
+import lombok.AllArgsConstructor;
+import lombok.Getter;
 
-    public DepositMessage(int account, long amount) { super(account, amount); }
+@Getter
+@AllArgsConstructor
+public final class DepositMessage extends Message {
+    private int account;
+    private long amount;
+
+    @Override
+    public MessageType messageType() {
+        return MessageType.Deposit;
+    }
 }
