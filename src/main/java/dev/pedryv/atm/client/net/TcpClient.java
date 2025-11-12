@@ -1,4 +1,4 @@
-package dev.pedryv.atm.client;
+package dev.pedryv.atm.client.net;
 
 import dev.pedryv.atm.net.Message;
 import dev.pedryv.atm.net.StreamSerializer;

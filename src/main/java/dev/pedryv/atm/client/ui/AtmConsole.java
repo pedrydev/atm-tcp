@@ -1,9 +1,8 @@
-package dev.pedryv.atm.client;
+package dev.pedryv.atm.client.ui;
 
+import dev.pedryv.atm.client.net.TcpClient;
 import dev.pedryv.atm.net.*;
 
-import java.io.IOException;
-import java.util.Optional;
 import java.util.Scanner;
 
 public final class AtmConsole {

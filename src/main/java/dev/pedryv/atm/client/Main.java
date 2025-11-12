@@ -1,5 +1,7 @@
 package dev.pedryv.atm.client;
 
+import dev.pedryv.atm.client.net.TcpClient;
+import dev.pedryv.atm.client.ui.AtmConsole;
 import dev.pedryv.atm.net.MessageSerializerFactory;
 
 import java.util.stream.IntStream;
