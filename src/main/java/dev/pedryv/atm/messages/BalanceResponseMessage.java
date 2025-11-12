@@ -1,6 +1,5 @@
 package dev.pedryv.atm.messages;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
@@ -10,9 +9,13 @@ import java.io.IOException;
 
 @Getter
 @NoArgsConstructor
-@AllArgsConstructor
 public final class BalanceResponseMessage extends ResponseMessage {
-    private long amount;
+    private long amount = 0;
+
+    public BalanceResponseMessage(long amount) {
+        super(true);
+        this.amount = amount;
+    }
 
     public BalanceResponseMessage(final DataInputStream in) throws IOException {
         super.deserialize(in);
