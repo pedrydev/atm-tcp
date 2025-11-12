@@ -1,4 +1,6 @@
-package dev.pedryv.atm.server;
+package dev.pedryv.atm.server.persistence;
+
+import dev.pedryv.atm.server.models.Account;
 
 import java.util.ArrayList;
 import java.util.Objects;
@@ -17,9 +19,9 @@ public class InMemoryAccountStorage implements AccountStorage {
     public Optional<Integer> find(String cardNumber, String pin) {
         return accounts.stream()
                 .filter(x ->
-                        Objects.equals(x.cardNumber, cardNumber) &&
-                        Objects.equals(x.pin, pin))
-                .map(x -> x.id)
+                        Objects.equals(x.cardNumber(), cardNumber) &&
+                        Objects.equals(x.pin(), pin))
+                .map(Account::id)
                 .findAny();
     }
 }

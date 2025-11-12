@@ -1,4 +1,6 @@
-package dev.pedryv.atm.server;
+package dev.pedryv.atm.server.persistence;
+
+import dev.pedryv.atm.server.models.Transaction;
 
 import java.util.Iterator;
 

@@ -1,4 +1,6 @@
-package dev.pedryv.atm.server;
+package dev.pedryv.atm.server.services;
+
+import dev.pedryv.atm.server.persistence.AccountStorage;
 
 import java.util.Optional;
 import java.util.logging.Logger;

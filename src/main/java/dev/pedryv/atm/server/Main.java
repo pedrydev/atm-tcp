@@ -1,6 +1,13 @@
 package dev.pedryv.atm.server;
 
 import dev.pedryv.atm.net.MessageSerializerFactory;
+import dev.pedryv.atm.server.handlers.AtmMessageHandler;
+import dev.pedryv.atm.server.handlers.AuthMessageHandler;
+import dev.pedryv.atm.server.net.TcpServer;
+import dev.pedryv.atm.server.persistence.InMemoryAccountStorage;
+import dev.pedryv.atm.server.persistence.InMemoryTransactionStorage;
+import dev.pedryv.atm.server.services.AtmServiceImpl;
+import dev.pedryv.atm.server.services.AuthServiceImpl;
 
 import java.util.ArrayList;
 import java.util.stream.IntStream;

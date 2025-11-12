@@ -1,6 +1,7 @@
-package dev.pedryv.atm.server;
+package dev.pedryv.atm.server.net;
 
 import dev.pedryv.atm.net.*;
+import dev.pedryv.atm.server.handlers.MessageHandler;
 
 import java.io.IOException;
 import java.net.ServerSocket;

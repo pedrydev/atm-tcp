@@ -1,4 +1,4 @@
-package dev.pedryv.atm.server;
+package dev.pedryv.atm.server.models;
 
 public enum TransactionType {
     Deposit,

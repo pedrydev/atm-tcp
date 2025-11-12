@@ -1,4 +1,4 @@
-package dev.pedryv.atm.server;
+package dev.pedryv.atm.server.services;
 
 import java.util.Optional;
 
