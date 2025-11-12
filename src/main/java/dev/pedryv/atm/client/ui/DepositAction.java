@@ -19,7 +19,7 @@ public final class DepositAction implements ConsoleAction {
     @Override
     public boolean show(int account) {
         final var scanner = new Scanner(System.in);
-        long amount = 0;
+        long amount;
         do {
             System.out.println("Specify the amount or press 0 to return");
             amount = scanner.nextLong();
