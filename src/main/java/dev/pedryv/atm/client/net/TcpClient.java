@@ -5,11 +5,13 @@ import dev.pedryv.atm.messages.io.StreamSerializer;
 
 import java.net.Socket;
 import java.util.Optional;
+import java.util.Random;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public final class TcpClient {
     private final Logger logger = Logger.getLogger(TcpClient.class.getSimpleName());
+    private final Random random = new Random();
     private final StreamSerializer serializer;
     private final String host;
     private final int[] ports;
@@ -39,15 +41,19 @@ public final class TcpClient {
     }
 
     private Optional<Socket> connect() {
-        for (final int port : ports) {
+        final var maxAttempts = 10;
+        int attempts = 0;
+        do {
+            final var port = ports[random.nextInt(0, ports.length)];
             try {
                 final var socket = new Socket(this.host, port);
-                logger.info("Connection established to port " + port);
+                logger.info(STR."Connection established to port \{port}");
                 return Optional.of(socket);
             } catch (Exception e) {
                 logger.log(Level.WARNING, e.getMessage());
             }
-        }
+            attempts++;
+        } while (attempts < maxAttempts);
         return Optional.empty();
     }
 }
