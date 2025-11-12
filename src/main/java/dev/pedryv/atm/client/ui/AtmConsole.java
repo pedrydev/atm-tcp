@@ -1,7 +1,7 @@
 package dev.pedryv.atm.client.ui;
 
 import dev.pedryv.atm.client.net.TcpClient;
-import dev.pedryv.atm.net.*;
+import dev.pedryv.atm.messages.*;
 
 import java.util.Scanner;
 

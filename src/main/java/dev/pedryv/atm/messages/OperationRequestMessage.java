@@ -1,4 +1,4 @@
-package dev.pedryv.atm.net;
+package dev.pedryv.atm.messages;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -11,19 +11,19 @@ import java.io.IOException;
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
-public final class LoginRequestMessage extends Message {
-    private String cardNumber;
-    private String pin;
+public abstract class OperationRequestMessage extends Message {
+    private int account;
+    private long amount;
 
     @Override
     public void deserialize(final DataInputStream in) throws IOException {
-        this.cardNumber = in.readUTF();
-        this.pin = in.readUTF();
+        this.account = in.readInt();
+        this.amount = in.readLong();
     }
 
     @Override
     public void serialize(final DataOutputStream out) throws IOException {
-        out.writeUTF(this.cardNumber);
-        out.writeUTF(this.pin);
+        out.writeInt(account);
+        out.writeLong(amount);
     }
 }

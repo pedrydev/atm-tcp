@@ -1,6 +1,8 @@
-package dev.pedryv.atm.net;
+package dev.pedryv.atm.messages.io;
 
-public class MessageSerializerFactory {
+import dev.pedryv.atm.messages.*;
+
+public class StreamSerializerFactory {
     public static StreamSerializer create() {
         final var serializer = new StreamSerializerImpl();
         serializer.register(LoginRequestMessage.class, MessageType.LoginRequest);

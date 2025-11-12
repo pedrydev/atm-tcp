@@ -1,4 +1,7 @@
-package dev.pedryv.atm.net;
+package dev.pedryv.atm.messages.io;
+
+import dev.pedryv.atm.messages.Message;
+import dev.pedryv.atm.messages.MessageType;
 
 import java.io.*;
 import java.util.HashMap;

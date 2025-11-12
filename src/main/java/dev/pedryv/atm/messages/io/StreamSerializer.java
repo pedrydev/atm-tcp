@@ -1,4 +1,6 @@
-package dev.pedryv.atm.net;
+package dev.pedryv.atm.messages.io;
+
+import dev.pedryv.atm.messages.Message;
 
 import java.io.InputStream;
 import java.io.IOException;

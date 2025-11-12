@@ -1,6 +1,6 @@
 package dev.pedryv.atm.server;
 
-import dev.pedryv.atm.net.MessageSerializerFactory;
+import dev.pedryv.atm.messages.io.StreamSerializerFactory;
 import dev.pedryv.atm.server.handlers.AtmMessageHandler;
 import dev.pedryv.atm.server.handlers.AuthMessageHandler;
 import dev.pedryv.atm.server.net.TcpServer;
@@ -22,7 +22,7 @@ public class Main {
         final var atmService = new AtmServiceImpl(transactionStorage);
         final var atmHandler = new AtmMessageHandler(atmService);
 
-        final var serializer = MessageSerializerFactory.create();
+        final var serializer = StreamSerializerFactory.create();
 
         final var numberOfServers = 5;
         final var threads = new ArrayList<Thread>(numberOfServers);

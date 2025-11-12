@@ -1,4 +1,4 @@
-package dev.pedryv.atm.net;
+package dev.pedryv.atm.messages;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -11,16 +11,16 @@ import java.io.IOException;
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
-public class BalanceRequestMessage extends Message {
-    private int account;
+public class ResponseMessage extends Message {
+    protected boolean success;
 
     @Override
     public void deserialize(final DataInputStream in) throws IOException {
-        this.account = in.readInt();
+        this.success = in.readBoolean();
     }
 
     @Override
     public void serialize(final DataOutputStream out) throws IOException {
-        out.writeInt(account);
+        out.writeBoolean(success);
     }
 }

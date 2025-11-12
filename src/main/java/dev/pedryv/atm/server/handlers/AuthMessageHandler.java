@@ -1,8 +1,8 @@
 package dev.pedryv.atm.server.handlers;
 
-import dev.pedryv.atm.net.LoginRequestMessage;
-import dev.pedryv.atm.net.LoginResponseMessage;
-import dev.pedryv.atm.net.Message;
+import dev.pedryv.atm.messages.LoginRequestMessage;
+import dev.pedryv.atm.messages.LoginResponseMessage;
+import dev.pedryv.atm.messages.Message;
 import dev.pedryv.atm.server.services.AuthService;
 
 import java.util.Optional;

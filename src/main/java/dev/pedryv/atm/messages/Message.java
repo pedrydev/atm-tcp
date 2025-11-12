@@ -1,4 +1,4 @@
-package dev.pedryv.atm.net;
+package dev.pedryv.atm.messages;
 
 import java.io.*;
 

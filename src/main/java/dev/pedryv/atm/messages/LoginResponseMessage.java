@@ -1,6 +1,5 @@
-package dev.pedryv.atm.net;
+package dev.pedryv.atm.messages;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 

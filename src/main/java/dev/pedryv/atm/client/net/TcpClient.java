@@ -1,7 +1,7 @@
 package dev.pedryv.atm.client.net;
 
-import dev.pedryv.atm.net.Message;
-import dev.pedryv.atm.net.StreamSerializer;
+import dev.pedryv.atm.messages.Message;
+import dev.pedryv.atm.messages.io.StreamSerializer;
 
 import java.net.Socket;
 import java.util.Optional;
