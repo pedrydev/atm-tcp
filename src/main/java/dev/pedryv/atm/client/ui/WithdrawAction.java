@@ -18,7 +18,7 @@ public final class WithdrawAction implements ConsoleAction {
     }
 
     @Override
-    public boolean show(int account) {
+    public boolean show(final int account) {
         final var scanner = new Scanner(System.in);
         long amount ;
         do {

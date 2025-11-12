@@ -17,7 +17,7 @@ public final class CheckBalanceAction implements ConsoleAction {
     }
 
     @Override
-    public boolean show(int account) {
+    public boolean show(final int account) {
         final var request = new BalanceRequestMessage(account);
         final var response = tcpClient.send(request);
         if (response.isEmpty())
