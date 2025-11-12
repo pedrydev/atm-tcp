@@ -35,7 +35,9 @@ public final class Console {
                     System.out.println("Please chosse a valid options\n");
                     continue;
                 }
-                this.actions.get(input).show(account);
+                if (!this.actions.get(input-1).show(account))
+                    System.out.println("There was an unexpected problem");
+                System.out.println();
             } while (input != 0);
 
         }
